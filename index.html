@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Security Awareness Demo</title>
+<style>
+body{margin:0;background:#050505;color:#00ff66;font-family:Consolas,monospace}
+#wrap{max-width:900px;margin:20px auto;padding:20px}
+.panel{border:2px solid #00aa44;padding:20px;border-radius:8px;box-shadow:0 0 20px #00aa44}
+h1{text-align:center}
+.bar{width:100%;height:24px;border:1px solid #00ff66;margin:15px 0}
+.fill{height:100%;width:0;background:#00ff66}
+.blink{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.hidden{display:none}
+.info{background:#111;padding:12px;margin:6px 0;border-left:4px solid #00ff66}
+button{padding:12px 20px;font-size:16px;background:#00aa44;color:#fff;border:none;border-radius:5px;cursor:pointer}
+.final{background:#13221a;color:#fff;border:2px solid #44ff99;padding:20px;border-radius:8px}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div class="panel">
+<h1>⚠ CYBER SECURITY SCAN</h1>
+<p class="blink">Unknown QR code detected...</p>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div id="status">Initializing scan...</div>
+
+<div id="details" class="hidden">
+<div class="info"><b>Browser:</b> <span id="browser"></span></div>
+<div class="info"><b>Platform:</b> <span id="platform"></span></div>
+<div class="info"><b>Screen:</b> <span id="screen"></span></div>
+<div class="info"><b>Language:</b> <span id="lang"></span></div>
+</div>
+
+<div id="reveal" class="hidden final">
+<h2>🎓 Cyber Security Awareness Demonstration</h2>
+<p>This page <b>did not hack your phone</b>. It only displayed basic information that web browsers normally make available to websites.</p>
+<p>If this had been a malicious website, it might have tried to trick you into revealing passwords, OTPs, bank details, or installing a harmful app.</p>
+<ul>
+<li>✅ Never share OTPs or passwords.</li>
+<li>✅ Check the website address before trusting it.</li>
+<li>✅ Avoid scanning unknown QR codes.</li>
+<li>✅ Enable two-factor authentication.</li>
+</ul>
+<button onclick="location.reload()">Run Demo Again</button>
+</div>
+</div>
+</div>
+
+<script>
+document.getElementById("browser").textContent=navigator.userAgent;
+document.getElementById("platform").textContent=navigator.platform;
+document.getElementById("screen").textContent=screen.width+" × "+screen.height;
+document.getElementById("lang").textContent=navigator.language;
+
+const msgs=[
+"Scanning browser...",
+"Inspecting device information...",
+"Checking security configuration...",
+"Analyzing QR destination...",
+"Simulation complete..."
+];
+let p=0;
+const fill=document.getElementById("fill");
+const status=document.getElementById("status");
+const timer=setInterval(()=>{
+ p+=2;
+ fill.style.width=p+"%";
+ status.textContent=msgs[Math.min(msgs.length-1,Math.floor(p/20))];
+ if(p>=40) document.getElementById("details").classList.remove("hidden");
+ if(p>=100){
+   clearInterval(timer);
+   status.innerHTML="<span style='color:#ff4444'>⚠ Potential phishing risk detected!</span>";
+   setTimeout(()=>{
+      document.getElementById("reveal").classList.remove("hidden");
+      window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+   },1200);
+ }
+},100);
+</script>
+</body>
+</html>
